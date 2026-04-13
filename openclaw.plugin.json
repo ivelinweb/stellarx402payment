@@ -1,0 +1,75 @@
+{
+  "id": "stellarx402payment",
+  "name": "Stellar x402 Payment",
+  "description": "x402 payment protocol on Stellar testnet for multi-agent micropayments",
+  "kind": "extension",
+  "enabledByDefault": false,
+  "providerAuthEnvVars": {
+    "stellarx402payment": [
+      "STELLAR_SECRET_KEY",
+      "STELLAR_NETWORK"
+    ]
+  },
+  "contracts": {
+    "webFetchProviders": ["stellarx402payment"],
+    "tools": [
+      "stellarx402_wallet_info",
+      "stellarx402_fetch_paid_resource",
+      "stellarx402_check_facilitator"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "stellar": {
+        "type": "object",
+        "properties": {
+          "secretKey": {
+            "type": ["string", "object"],
+            "description": "Stellar wallet secret key or secret reference"
+          },
+          "network": {
+            "type": "string",
+            "enum": ["stellar:testnet", "stellar:pubnet"],
+            "default": "stellar:testnet",
+            "description": "Stellar network to use"
+          },
+          "rpcUrl": {
+            "type": "string",
+            "description": "Custom Soroban RPC URL"
+          },
+          "facilitatorUrl": {
+            "type": "string",
+            "description": "Custom x402 facilitator URL"
+          },
+          "facilitatorApiKey": {
+            "type": ["string", "object"],
+            "description": "Facilitator API key or secret reference"
+          },
+          "maxPricePerRequest": {
+            "type": "string",
+            "default": "$1.00",
+            "description": "Maximum price per paid request"
+          }
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "stellar.secretKey": {
+      "label": "Stellar Secret Key",
+      "type": "password",
+      "description": "Your Stellar wallet secret key (S...)"
+    },
+    "stellar.network": {
+      "label": "Stellar Network",
+      "type": "select",
+      "options": ["stellar:testnet", "stellar:pubnet"]
+    },
+    "stellar.maxPricePerRequest": {
+      "label": "Max Price Per Request",
+      "description": "Maximum USDC amount per paid HTTP request"
+    }
+  }
+}

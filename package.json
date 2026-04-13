@@ -1,0 +1,88 @@
+{
+  "name": "stellarx402payment",
+  "version": "2.0.0",
+  "description": "Complete Stellar x402 payment protocol - Accept XLM/USDC payments with 1 line of code on testnet and mainnet",
+  "license": "MIT",
+  "author": "Stellar",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js"
+    },
+    "./fetch": {
+      "types": "./dist/fetch/index.d.ts",
+      "import": "./dist/fetch/index.js"
+    },
+    "./express": {
+      "types": "./dist/express/index.d.ts",
+      "import": "./dist/express/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^3.22.0"
+  },
+  "peerDependencies": {
+    "@stellar/stellar-sdk": "^12.0.0 || ^14.0.0",
+    "express": "^4.18.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@stellar/stellar-sdk": "^14.0.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "express": "^5.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "keywords": [
+    "stellar",
+    "x402",
+    "payments",
+    "http-402",
+    "xlm",
+    "usdc",
+    "cryptocurrency",
+    "blockchain",
+    "micropayments",
+    "soroban",
+    "agent",
+    "openclaw",
+    "paperclip"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stellar/npm-stellarx402payment"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

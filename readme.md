@@ -625,9 +625,6 @@ app.use(paymentMiddleware({
 }));
 ```
 
-See the full [API reference](./README.md) for all exports.
-
----
 
 ## License
 
